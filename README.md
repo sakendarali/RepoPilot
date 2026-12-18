@@ -22,6 +22,18 @@
 
 ---
 
+## ⚡ Clone and Install
+
+```bash
+git clone https://github.com/sakendarali/RepoPilot.git
+cd RepoPilot
+npm install
+npx prisma db push
+npm run dev
+```
+
+---
+
 ## 📑 Table of Contents
 
 1. [Architectural Overview](#-architectural-overview)
@@ -260,8 +272,8 @@ To enable live **Sign in with GitHub**:
 
 ### 2. Clone and Install
 ```bash
-git clone https://github.com/repopilot/repopilot.git
-cd repopilot
+git clone https://github.com/sakendarali/RepoPilot.git
+cd RepoPilot
 npm install
 ```
 
