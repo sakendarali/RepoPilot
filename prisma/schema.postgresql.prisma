@@ -1,0 +1,206 @@
+// RepoPilot PostgreSQL Production Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String            @id @default(cuid())
+  name             String?
+  email            String?           @unique
+  emailVerified    DateTime?
+  image            String?
+  githubUsername   String?           @unique
+  githubId         String?           @unique
+  plan             String            @default("FREE") // FREE or PRO
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  accounts         Account[]
+  repositories     Repository[]
+  generatedReadmes GeneratedReadme[]
+  issueTemplates   IssueTemplate[]
+  reports          AnalyticsReport[]
+  settings         UserSettings?
+
+  @@index([githubUsername])
+  @@index([email])
+}
+
+model Account {
+  id                String   @id @default(cuid())
+  userId            String
+  type              String   @default("oauth")
+  provider          String   // "github"
+  providerAccountId String
+  refresh_token     String?  @db.Text
+  access_token      String?  @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?  @db.Text
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Repository {
+  id               String               @id @default(cuid())
+  userId           String?
+  githubRepoId     Int                  @unique
+  owner            String
+  name             String
+  fullName         String               @unique // "owner/name"
+  description      String?              @db.Text
+  url              String
+  homepage         String?
+  isPrivate        Boolean              @default(false)
+  isFork           Boolean              @default(false)
+  defaultBranch    String               @default("main")
+  starsCount       Int                  @default(0)
+  forksCount       Int                  @default(0)
+  watchersCount    Int                  @default(0)
+  openIssuesCount  Int                  @default(0)
+  primaryLanguage  String?
+  license          String?
+  hasReadme        Boolean              @default(true)
+  healthScore      Int?
+  lastSyncedAt     DateTime             @default(now())
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  user             User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  analytics        RepositoryAnalytics[]
+  contributors     Contributor[]
+  readmes          GeneratedReadme[]
+  issueTemplates   IssueTemplate[]
+  reports          AnalyticsReport[]
+
+  @@index([owner])
+  @@index([fullName])
+  @@index([userId])
+}
+
+model RepositoryAnalytics {
+  id                 String     @id @default(cuid())
+  repositoryId       String
+  starsHistory       String?    @db.Text // JSON string
+  forksHistory       String?    @db.Text // JSON string
+  commitActivity     String?    @db.Text // JSON string (52-week activity, commits)
+  languagesBreakdown String?    @db.Text // JSON string ({ "TypeScript": 65, ... })
+  pullRequestsStats  String?    @db.Text // JSON string ({ open: 12, closed: 88, merged: 80 })
+  issuesStats        String?    @db.Text // JSON string ({ open: 15, closed: 45 })
+  codeFrequency      String?    @db.Text // JSON string (additions/deletions)
+  healthMetrics      String?    @db.Text // JSON string (checks and scores)
+  snapshotDate       DateTime   @default(now())
+  createdAt          DateTime   @default(now())
+
+  repository         Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([repositoryId, snapshotDate])
+}
+
+model Contributor {
+  id                 String     @id @default(cuid())
+  repositoryId       String
+  githubId           Int?
+  login              String
+  name               String?
+  avatarUrl          String?
+  profileUrl         String
+  contributions      Int        @default(0)
+  commitsCount       Int        @default(0)
+  pullRequestsCount  Int        @default(0)
+  issuesCount        Int        @default(0)
+  rank               Int        @default(0)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  repository         Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@unique([repositoryId, login])
+  @@index([repositoryId])
+  @@index([login])
+}
+
+model GeneratedReadme {
+  id           String      @id @default(cuid())
+  userId       String?
+  repositoryId String?
+  title        String
+  templateType String      @default("modern") // minimal, modern, enterprise, opensource
+  content      String      @db.Text           // Markdown source
+  config       String?     @db.Text           // JSON config
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  repository   Repository? @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([repositoryId])
+}
+
+model IssueTemplate {
+  id           String      @id @default(cuid())
+  userId       String?
+  repositoryId String?
+  name         String
+  type         String      // bug_report, feature_request, documentation, security, custom
+  format       String      @default("markdown") // markdown or yaml
+  content      String      @db.Text
+  about        String?     @db.Text
+  titlePattern String?
+  labels       String?     // comma-separated or JSON
+  assignees    String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  repository   Repository? @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([repositoryId])
+}
+
+model AnalyticsReport {
+  id           String      @id @default(cuid())
+  userId       String?
+  repositoryId String
+  title        String
+  format       String      @default("pdf") // pdf, csv, json
+  status       String      @default("completed") // pending, completed, failed
+  summary      String?     @db.Text              // JSON string
+  downloadUrl  String?
+  createdAt    DateTime    @default(now())
+
+  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  repository   Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([repositoryId])
+}
+
+model UserSettings {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  theme                String   @default("dark") // light, dark, system
+  defaultExportFormat  String   @default("pdf")
+  emailNotifications   Boolean  @default(true)
+  refreshIntervalHours Int      @default(24)
+  customGithubToken    String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
