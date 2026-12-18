@@ -14,6 +14,12 @@
   <strong>RepoPilot</strong> is an all-in-one developer platform to inspect repository telemetry, architect publication-ready READMEs, scaffold structured issue templates, monitor contributor workload, and diagnose repository health with actionable recommendations.
 </p>
 
+<p align="center">
+  <a href="https://repopilotplatform.vercel.app/"><strong>🚀 Live Full-Stack App (Vercel)</strong></a>
+  ·
+  <a href="https://sakendarali.github.io/RepoPilot/"><strong>🌐 GitHub Pages Showcase</strong></a>
+</p>
+
 </div>
 
 ---
@@ -135,7 +141,15 @@ RepoPilot bridges the GitHub developer experience gap with deep analytics and st
 ## 📂 Project Directory Structure
 
 ```
-d:\RepoPilot
+RepoPilot/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml         # GitHub Actions workflow for GitHub Pages
+├── docs/
+│   ├── .nojekyll                    # Bypass Jekyll processing on GitHub Pages
+│   ├── index.html                   # Static GitHub Pages showcase & live inspector
+│   ├── styles.css                   # Showcase styling
+│   └── app.js                       # Client-side GitHub inspector with rate-limit fallback
 ├── prisma/
 │   ├── dev.db                       # Local zero-config SQLite database
 │   ├── schema.prisma                # Active Prisma schema (SQLite dev / interchangeable)
