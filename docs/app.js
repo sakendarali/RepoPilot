@@ -57,6 +57,30 @@ function switchAppTab(tabName) {
 
 async function fetchRepoAndStats(repoSlug) {
   const headers = getHeaders();
+  const hasToken = Boolean(localStorage.getItem(STORAGE_TOKEN_KEY)?.trim());
+
+  // Try Vercel Full-Stack API first when no custom PAT is set (provides server-side token & commit cadence)
+  if (!hasToken) {
+    try {
+      const vercelRes = await fetch(`https://repopilotplatform.vercel.app/api/github/repo?repo=${encodeURIComponent(repoSlug)}`);
+      if (vercelRes.ok) {
+        const data = await vercelRes.json();
+        if (data?.repo) {
+          return {
+            repo: data.repo,
+            langs: data.languages || {},
+            contributors: data.contributors || [],
+            commitActivity: data.commitActivity || [],
+            usedFallback: false,
+            sourceLabel: "Full-Stack API (Vercel)",
+          };
+        }
+      }
+    } catch {
+      // Fall through to direct GitHub / ungh.cc mirror
+    }
+  }
+
   const repoRes = await fetch(`https://api.github.com/repos/${repoSlug}`, { headers });
 
   if (repoRes.status === 403 || repoRes.status === 429) {
@@ -91,7 +115,9 @@ async function fetchRepoAndStats(repoSlug) {
         avatar_url: `https://github.com/${c.username}.png?size=80`,
         html_url: `https://github.com/${c.username}`,
       })),
+      commitActivity: [],
       usedFallback: true,
+      sourceLabel: "Mirror (ungh.cc)",
     };
   }
 
@@ -110,7 +136,9 @@ async function fetchRepoAndStats(repoSlug) {
     repo,
     langs: langRes.ok ? await langRes.json() : {},
     contributors: contribRes.ok ? await contribRes.json() : [],
+    commitActivity: [],
     usedFallback: false,
+    sourceLabel: "GitHub API OK",
   };
 }
 
@@ -183,6 +211,7 @@ function renderAppState(state) {
   document.getElementById("an-issues").textContent = formatNumber(repo.open_issues_count);
   document.getElementById("an-pushed").textContent = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString() : "--";
   renderLangBars(langs, usedFallback, "an-lang-bar", "an-lang-legend");
+  renderActivityChart(state.commitActivity, health.factors);
 
   // Health
   document.getElementById("health-grade-badge").textContent = `Score: ${health.total}/100`;
@@ -210,6 +239,41 @@ function renderAppState(state) {
     row.innerHTML = `<img class="contributor-avatar" src="${c.avatar_url}" alt="${c.login}" loading="lazy" /><div><a href="${c.html_url}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">${medal} ${c.login}</a><div class="muted-text">${c.contributions} commits (${share}%)</div></div><span class="badge-pill">${share}%</span>`;
     cList.appendChild(row);
   });
+}
+
+function renderActivityChart(commitActivity, factors) {
+  const box = document.getElementById("an-chart");
+  if (!box) return;
+  const series = (commitActivity && commitActivity.length > 0)
+    ? commitActivity.slice(-16).map((w) => w.total || 0)
+    : factors.map((f) => Math.round((f.score / f.max) * 100));
+  const labels = (commitActivity && commitActivity.length > 0)
+    ? commitActivity.slice(-16).map((_, i) => `W${i + 1}`)
+    : factors.map((f) => f.name.split(" ")[0]);
+
+  const maxVal = Math.max(1, ...series);
+  const bars = series.map((v, i) => {
+    const h = Math.max(8, Math.round((v / maxVal) * 90));
+    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;" title="${labels[i]}: ${v}">
+      <div style="width:100%;max-width:26px;height:${h}px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#60a5fa,#4f46e5);"></div>
+      <span style="font-size:10px;color:#94a3b8;">${labels[i]}</span>
+    </div>`;
+  }).join("");
+  box.innerHTML = `<div style="display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:10px;">${bars}</div>`;
+}
+
+function renderMarkdownPreview(md) {
+  const el = document.getElementById("readme-preview");
+  if (!el) return;
+  const html = md
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+    .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+    .replace(/^# (.*)$/gm, "<h1>$1</h1>")
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/```[\s\S]*?```/g, (m) => `<pre><code>${m.replace(/```\w*\n?/g, "")}</code></pre>`)
+    .replace(/\n/g, "<br/>");
+  el.innerHTML = html;
 }
 
 function saveHistory(repo) {
@@ -262,6 +326,7 @@ function generateReadme() {
     md = `<div align="center">\n\n# 🧭 ${title}\n\n**${desc}**\n\n[![Stars](https://img.shields.io/github/stars/${slug}?style=for-the-badge)](https://github.com/${slug})\n[![License](https://img.shields.io/badge/license-${encodeURIComponent(license)}-emerald?style=for-the-badge)](LICENSE)\n\n</div>\n\n## 🚀 Quick Start\n\`\`\`bash\ngit clone https://github.com/${slug}.git\n${install}\nnpm run dev\n\`\`\`\n\n## 📄 License\nDistributed under the **${license}** License.`;
   }
   document.getElementById("readme-output").textContent = md;
+  renderMarkdownPreview(md);
 }
 
 function generateIssueTemplate() {
@@ -308,10 +373,10 @@ async function runAnalysis(rawInput, targetTab) {
     currentRepoState = await fetchRepoAndStats(slug);
     renderAppState(currentRepoState);
     saveHistory(currentRepoState.repo);
-    document.getElementById("api-status-pill").textContent = currentRepoState.usedFallback ? "Mirror (ungh.cc)" : "GitHub API OK";
+    document.getElementById("api-status-pill").textContent = currentRepoState.sourceLabel || "Ready";
     statusEl.textContent = currentRepoState.usedFallback
       ? "GitHub REST rate limit (403) active — showing live telemetry via ungh.cc mirror."
-      : `Loaded live telemetry for ${currentRepoState.repo.full_name}.`;
+      : `Loaded live telemetry for ${currentRepoState.repo.full_name} (${currentRepoState.sourceLabel}).`;
   } catch (err) {
     document.getElementById("api-status-pill").textContent = "Error";
     statusEl.className = "status-msg error";
@@ -373,6 +438,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("copy-readme-btn").addEventListener("click", () => navigator.clipboard.writeText(document.getElementById("readme-output").textContent));
   document.getElementById("download-readme-btn").addEventListener("click", () => downloadFile("README.md", document.getElementById("readme-output").textContent, "text/markdown"));
+  document.getElementById("rm-toggle-view").addEventListener("click", (e) => {
+    const rawEl = document.getElementById("readme-output");
+    const prevEl = document.getElementById("readme-preview");
+    const showPreview = prevEl.classList.contains("hidden");
+    prevEl.classList.toggle("hidden", !showPreview);
+    rawEl.classList.toggle("hidden", showPreview);
+    e.target.textContent = showPreview ? "Raw" : "Preview";
+  });
 
   ["it-type", "it-format", "it-labels"].forEach((id) => {
     document.getElementById(id).addEventListener("input", generateIssueTemplate);
@@ -398,6 +471,29 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("gh-token-input").value = "";
     document.getElementById("token-status").textContent = "Token cleared.";
   });
+  document.getElementById("export-pdf-btn").addEventListener("click", () => {
+    if (!currentRepoState) return;
+    if (!window.jspdf?.jsPDF) {
+      alert("PDF library is still loading. Please try again in a moment.");
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const r = currentRepoState.repo;
+    const health = compute8FactorHealth(r, currentRepoState.contributors);
+    doc.setFontSize(18);
+    doc.text(`RepoPilot Audit: ${r.full_name}`, 14, 20);
+    doc.setFontSize(11);
+    doc.text(`Health Score: ${health.total}/100 | Stars: ${r.stargazers_count} | Forks: ${r.forks_count}`, 14, 30);
+    doc.text(`Description: ${r.description || "N/A"}`, 14, 38, { maxWidth: 180 });
+    let y = 52;
+    health.factors.forEach((f) => {
+      doc.text(`- ${f.name}: ${f.score}/${f.max} (${f.note})`, 14, y);
+      y += 8;
+    });
+    doc.save(`${r.full_name.replace("/", "_")}_audit.pdf`);
+  });
+
   document.getElementById("export-csv-btn").addEventListener("click", () => {
     if (!currentRepoState) return;
     const r = currentRepoState.repo;

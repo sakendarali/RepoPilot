@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RepoPilot — GitHub Ecosystem &amp; Productivity Platform</title>
   <meta name="description" content="Analyze, Document & Supercharge Your GitHub Repositories. Real-time analytics, README generator, YAML issue forms, contributor intelligence, and 8-factor health audits." />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 </head>
 <body>
   <!-- ================= LANDING PAGE VIEW ================= -->
@@ -308,6 +309,8 @@
             <h3 class="sub-heading">Language Breakdown</h3>
             <div id="an-lang-bar" class="lang-bar"></div>
             <div id="an-lang-legend" class="lang-legend"></div>
+            <h3 class="sub-heading" style="margin-top:20px;">Weekly Activity &amp; Health Trend</h3>
+            <div id="an-chart" class="chart-box"></div>
           </div>
         </section>
 
@@ -339,11 +342,13 @@
               <div class="section-row">
                 <h2>Generated README.md</h2>
                 <div class="btn-group">
+                  <button id="rm-toggle-view" class="btn btn-outline btn-sm" type="button">Preview</button>
                   <button id="copy-readme-btn" class="btn btn-outline btn-sm" type="button">Copy</button>
                   <button id="download-readme-btn" class="btn btn-primary btn-sm" type="button">Download</button>
                 </div>
               </div>
               <pre id="readme-output" class="code-output"></pre>
+              <div id="readme-preview" class="md-preview hidden"></div>
             </div>
           </div>
         </section>
@@ -410,10 +415,11 @@
         <section id="panel-export" class="app-panel">
           <div class="panel-card">
             <h2>Export Reports</h2>
-            <p class="muted-text" style="margin:8px 0 16px;">Export live CSV telemetry or open the full-stack Vercel app for PDF executive audits.</p>
+            <p class="muted-text" style="margin:8px 0 16px;">Generate an executive PDF audit report or CSV telemetry snapshot directly from your browser.</p>
             <div class="btn-group" style="flex-wrap:wrap;">
-              <button id="export-csv-btn" class="btn btn-primary" type="button">Download CSV Telemetry</button>
-              <a class="btn btn-outline" href="https://repopilotplatform.vercel.app/export" target="_blank" rel="noopener noreferrer">Open Vercel PDF Export ↗</a>
+              <button id="export-pdf-btn" class="btn btn-primary" type="button">Download Executive PDF Audit</button>
+              <button id="export-csv-btn" class="btn btn-outline" type="button">Download CSV Telemetry</button>
+              <a class="btn btn-outline" href="https://repopilotplatform.vercel.app/export" target="_blank" rel="noopener noreferrer">Open Vercel Export Center ↗</a>
             </div>
           </div>
         </section>
@@ -439,6 +445,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
