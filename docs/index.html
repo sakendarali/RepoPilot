@@ -1,316 +1,444 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RepoPilot — GitHub Ecosystem &amp; Productivity Suite</title>
-  <meta name="description" content="Inspect repository telemetry, analyze contributors, run 8-factor health audits, generate READMEs, and scaffold YAML issue templates directly in your browser." />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <title>RepoPilot — GitHub Ecosystem &amp; Productivity Platform</title>
+  <meta name="description" content="Analyze, Document & Supercharge Your GitHub Repositories. Real-time analytics, README generator, YAML issue forms, contributor intelligence, and 8-factor health audits." />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
-  <nav class="navbar">
-    <div class="container navbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-          </svg>
-        </span>
-        <span>RepoPilot</span>
-        <span class="badge-pill">GitHub Pages</span>
-      </a>
-
-      <div class="nav-links" role="tablist" aria-label="RepoPilot Modules">
-        <button class="nav-tab active" data-tab="analytics" type="button">Analytics</button>
-        <button class="nav-tab" data-tab="health" type="button">Health Checker</button>
-        <button class="nav-tab" data-tab="contributors" type="button">Contributors</button>
-        <button class="nav-tab" data-tab="readme" type="button">README Generator</button>
-        <button class="nav-tab" data-tab="issues" type="button">Issue Templates</button>
-        <button class="nav-tab" data-tab="settings" type="button">Token &amp; Export</button>
-      </div>
-
-      <div class="nav-actions">
-        <a class="btn btn-outline" href="https://github.com/sakendarali/RepoPilot" target="_blank" rel="noopener noreferrer">
-          Source
+  <!-- ================= LANDING PAGE VIEW ================= -->
+  <div id="landing-view" class="view-active">
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </span>
+          <span class="brand-name">RepoPilot</span>
+          <span class="badge-pill">v1.0 Production</span>
         </a>
-        <a class="btn btn-primary" href="https://repopilotplatform.vercel.app/" target="_blank" rel="noopener noreferrer">
-          Full-Stack App ↗
-        </a>
-      </div>
-    </div>
-  </nav>
 
-  <main id="top" class="container app-shell">
-    <!-- Global Repository Search Bar -->
-    <section class="search-hero">
-      <div class="hero-eyebrow">
-        <span>🧭</span>
-        <span>All-in-One GitHub Productivity Suite (Client-Side Edition)</span>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <button type="button" class="nav-link-btn" data-open-app="analytics">Live Explorer</button>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-demo" id="hero-demo-btn">✨ Instant Demo</button>
+          <a class="btn btn-github" href="https://repopilotplatform.vercel.app/api/auth/login" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>Sign In</span>
+          </a>
+        </div>
       </div>
-      <h1>
-        Inspect, Audit &amp; Document Any <span class="gradient-text">GitHub Repository</span>
-      </h1>
-      <div class="inspector-box">
-        <form class="inspector-form" id="inspector-form">
+    </nav>
+
+    <section id="top" class="hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <div class="hero-eyebrow">⚡ Full-Stack GitHub Ecosystem Platform</div>
+        <h1>
+          Analyze, Document &amp; Supercharge Your <span class="gradient-text">GitHub Repositories</span>
+        </h1>
+        <p class="hero-subtitle">
+          Deep repository telemetry, automated 8-factor health audits, publication-ready READMEs, YAML issue forms, and contributor intelligence — all in one unified workspace.
+        </p>
+
+        <form id="landing-search-form" class="hero-search">
           <input
-            id="repo-input"
-            class="inspector-input"
+            id="landing-search-input"
             type="text"
-            value="sakendarali/RepoPilot"
-            placeholder="owner/repo or https://github.com/owner/repo"
+            placeholder="Paste GitHub URL or owner/repo (e.g. vercel/next.js)"
             aria-label="GitHub repository"
           />
-          <button type="submit" class="btn btn-primary">Analyze Repo</button>
+          <button type="submit" class="btn btn-primary">Analyze</button>
         </form>
-      </div>
 
-      <div class="presets">
-        <button class="preset-btn" type="button" data-repo="sakendarali/RepoPilot">sakendarali/RepoPilot</button>
-        <button class="preset-btn" type="button" data-repo="vercel/next.js">vercel/next.js</button>
-        <button class="preset-btn" type="button" data-repo="facebook/react">facebook/react</button>
-        <button class="preset-btn" type="button" data-repo="shadcn-ui/ui">shadcn-ui/ui</button>
-      </div>
+        <div class="preset-chips">
+          <button type="button" class="chip" data-preset="vercel/next.js">vercel/next.js <span class="chip-star">★ 125k</span></button>
+          <button type="button" class="chip" data-preset="facebook/react">facebook/react <span class="chip-star">★ 228k</span></button>
+          <button type="button" class="chip" data-preset="shadcn-ui/ui">shadcn-ui/ui <span class="chip-star">★ 70k</span></button>
+          <button type="button" class="chip" data-preset="tailwindlabs/tailwindcss">tailwindlabs/tailwindcss <span class="chip-star">★ 82k</span></button>
+        </div>
 
-      <div id="inspector-status" class="status-msg" role="status"></div>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-primary btn-lg" data-open-app="overview">Launch Dashboard →</button>
+          <button type="button" class="btn btn-outline btn-lg" id="explore-demo-btn">✨ Explore Demo Mode</button>
+        </div>
+      </div>
     </section>
 
-    <!-- Mobile Tab Bar -->
-    <div class="mobile-tabs">
-      <button class="nav-tab active" data-tab="analytics" type="button">Analytics</button>
-      <button class="nav-tab" data-tab="health" type="button">Health</button>
-      <button class="nav-tab" data-tab="contributors" type="button">Contributors</button>
-      <button class="nav-tab" data-tab="readme" type="button">README</button>
-      <button class="nav-tab" data-tab="issues" type="button">Issues</button>
-      <button class="nav-tab" data-tab="settings" type="button">Settings</button>
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Core Capabilities</h2>
+          <p>Everything needed to inspect, document, and govern modern open-source repositories.</p>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card" data-open-app="analytics">
+            <div class="feature-icon">📊</div>
+            <h3>Real-Time Repository Analytics</h3>
+            <p>Stars, forks, watchers, language byte distribution, commit cadence, and issue resolution metrics.</p>
+          </div>
+          <div class="feature-card" data-open-app="readme">
+            <div class="feature-icon">📝</div>
+            <h3>Intelligent README Generator</h3>
+            <p>4 production templates (Modern Developer, Minimalist, Enterprise, NPM Library) with live Markdown export.</p>
+          </div>
+          <div class="feature-card" data-open-app="issues">
+            <div class="feature-icon">✅</div>
+            <h3>Issue &amp; PR Template Builder</h3>
+            <p>Scaffold GitHub Issue Forms (.yml) and standard Markdown templates with custom labels.</p>
+          </div>
+          <div class="feature-card" data-open-app="contributors">
+            <div class="feature-icon">👥</div>
+            <h3>Contributor Intelligence</h3>
+            <p>Track top authors, commit volume rankings, workload share percentages, and bus-factor risk.</p>
+          </div>
+          <div class="feature-card" data-open-app="health">
+            <div class="feature-icon">🩺</div>
+            <h3>Repository Health Assessment</h3>
+            <p>8-factor automated algorithm scoring documentation, license, recency, and community readiness.</p>
+          </div>
+          <div class="feature-card" data-open-app="export">
+            <div class="feature-icon">📄</div>
+            <h3>Export &amp; Report Center</h3>
+            <p>Generate CSV telemetry exports, Markdown bundles, and launch full-stack PDF audits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>How RepoPilot Works</h2>
+          <p>From raw repository URL to actionable insights and production documentation in three steps.</p>
+        </div>
+        <div class="grid-3">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Connect or Search</h3>
+            <p>Paste any public <code>owner/repo</code> or sign in with GitHub OAuth for private repository access.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Audit &amp; Analyze</h3>
+            <p>Inspect language ratios, contributor workload, and 8-factor health scores in real time.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Generate &amp; Export</h3>
+            <p>Export tailored READMEs, YAML issue forms, and telemetry reports in one click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simple, Transparent Pricing</h2>
+          <p>Start free with public repository analytics or unlock Pro governance tools.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="plan-name">Developer Free</div>
+            <div class="plan-price">$0 <span>/ forever</span></div>
+            <ul class="plan-list">
+              <li>✓ Public Repository Analytics</li>
+              <li>✓ 8-Factor Health Score</li>
+              <li>✓ Standard README &amp; Issue Templates</li>
+              <li>✓ CSV Telemetry Export</li>
+            </ul>
+            <button type="button" class="btn btn-outline" style="width:100%;" data-open-app="overview">Start Free</button>
+          </div>
+          <div class="pricing-card pro">
+            <div class="plan-badge">Most Popular</div>
+            <div class="plan-name">RepoPilot Pro</div>
+            <div class="plan-price">$12 <span>/ month</span></div>
+            <ul class="plan-list">
+              <li>✓ Everything in Developer Free</li>
+              <li>✓ Saved Repository Monitoring</li>
+              <li>✓ Executive PDF Audit Reports</li>
+              <li>✓ Enterprise &amp; Library Templates</li>
+            </ul>
+            <a class="btn btn-primary" style="width:100%;" href="https://repopilotplatform.vercel.app/" target="_blank" rel="noopener noreferrer">Launch Pro on Vercel ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>🧭 <strong>RepoPilot</strong> — Full-Stack GitHub Ecosystem Platform</span>
+        <div class="footer-links">
+          <button type="button" class="nav-link-btn" data-open-app="analytics">Analytics</button>
+          <button type="button" class="nav-link-btn" data-open-app="readme">README</button>
+          <button type="button" class="nav-link-btn" data-open-app="issues">Templates</button>
+          <a href="https://docs.github.com/rest" target="_blank" rel="noopener noreferrer">GitHub API Docs</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= APP SHELL VIEW (DASHBOARD) ================= -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button type="button" class="brand" id="back-to-landing-btn" title="Back to Landing Page">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </span>
+          <span class="brand-name">RepoPilot</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="side-item active" data-app-tab="overview" type="button">🧭 Overview</button>
+        <button class="side-item" data-app-tab="repositories" type="button">📁 Repositories</button>
+        <button class="side-item" data-app-tab="analytics" type="button">📊 Analytics</button>
+        <button class="side-item" data-app-tab="readme" type="button">📝 README Generator</button>
+        <button class="side-item" data-app-tab="issues" type="button">✅ Issue Templates</button>
+        <button class="side-item" data-app-tab="contributors" type="button">👥 Contributors</button>
+        <button class="side-item" data-app-tab="health" type="button">🩺 Repository Health</button>
+        <button class="side-item" data-app-tab="export" type="button">📥 Export Reports</button>
+        <button class="side-item" data-app-tab="settings" type="button">⚙️ Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a class="btn btn-outline btn-sm" style="width:100%;" href="https://repopilotplatform.vercel.app/" target="_blank" rel="noopener noreferrer">
+          Vercel Full-Stack ↗
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <form id="app-search-form" class="topbar-search">
+          <input id="app-search-input" type="text" value="sakendarali/RepoPilot" placeholder="Analyze owner/repo or GitHub URL..." />
+          <button type="submit" class="btn btn-primary btn-sm">Analyze</button>
+        </form>
+        <div class="topbar-right">
+          <span id="api-status-pill" class="badge-pill">Ready</span>
+          <span class="badge-pill" style="border-color: rgba(99,102,241,0.45); color:#a5b4fc;">✨ Demo Mode</span>
+          <button type="button" class="btn btn-outline btn-sm" id="home-btn">Home</button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div id="global-status" class="status-msg"></div>
+
+        <!-- OVERVIEW -->
+        <section id="panel-overview" class="app-panel active">
+          <div class="section-row">
+            <div>
+              <h2>Dashboard Overview</h2>
+              <p class="muted-text">Real-time repository telemetry and portfolio summary.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="load-demo-repos-btn">Load Demo Data</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Repositories</div><div id="kpi-repos" class="kpi-val">1</div></div>
+            <div class="kpi-card"><div class="kpi-label">Total Stars</div><div id="kpi-stars" class="kpi-val">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">Total Forks</div><div id="kpi-forks" class="kpi-val">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">Open Issues</div><div id="kpi-issues" class="kpi-val">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">Contributors</div><div id="kpi-contribs" class="kpi-val">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">Avg Health</div><div id="kpi-health" class="kpi-val">0/100</div></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="repo-header">
+              <div>
+                <a id="ov-link" href="#" target="_blank" rel="noopener noreferrer" class="repo-title"><span id="ov-name">sakendarali/RepoPilot</span> ↗</a>
+                <p id="ov-desc" class="repo-desc"></p>
+              </div>
+              <span id="ov-health-badge" class="health-badge">Health: --/100</span>
+            </div>
+            <h3 class="sub-heading">Language Composition</h3>
+            <div id="ov-lang-bar" class="lang-bar"></div>
+            <div id="ov-lang-legend" class="lang-legend"></div>
+          </div>
+        </section>
+
+        <!-- REPOSITORIES -->
+        <section id="panel-repositories" class="app-panel">
+          <div class="panel-card">
+            <div class="section-row">
+              <div>
+                <h2>Monitored Repositories</h2>
+                <p class="muted-text">Click any repository to inspect its full telemetry.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="clear-history-btn">Clear History</button>
+            </div>
+            <div id="history-list" class="history-grid"></div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="panel-analytics" class="app-panel">
+          <div class="panel-card">
+            <div class="repo-header">
+              <div>
+                <a id="an-link" href="#" target="_blank" rel="noopener noreferrer" class="repo-title"><span id="an-name">sakendarali/RepoPilot</span> ↗</a>
+                <p id="an-desc" class="repo-desc"></p>
+              </div>
+              <div class="btn-group">
+                <span id="an-branch" class="badge-pill">main</span>
+                <span id="an-license" class="badge-pill">MIT</span>
+              </div>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label">Stars</div><div id="an-stars" class="kpi-val">0</div></div>
+              <div class="kpi-card"><div class="kpi-label">Forks</div><div id="an-forks" class="kpi-val">0</div></div>
+              <div class="kpi-card"><div class="kpi-label">Open Issues</div><div id="an-issues" class="kpi-val">0</div></div>
+              <div class="kpi-card"><div class="kpi-label">Last Push</div><div id="an-pushed" class="kpi-val">--</div></div>
+            </div>
+            <h3 class="sub-heading">Language Breakdown</h3>
+            <div id="an-lang-bar" class="lang-bar"></div>
+            <div id="an-lang-legend" class="lang-legend"></div>
+          </div>
+        </section>
+
+        <!-- README GENERATOR -->
+        <section id="panel-readme" class="app-panel">
+          <div class="split-grid">
+            <div class="panel-card">
+              <div class="section-row">
+                <h2>README Configuration</h2>
+                <button id="autofill-readme-btn" class="btn btn-outline btn-sm" type="button">Auto-Fill</button>
+              </div>
+              <div class="form-stack">
+                <label class="field"><span>Template Style</span>
+                  <select id="rm-template" class="field-input">
+                    <option value="modern">Modern Developer</option>
+                    <option value="minimal">Minimalist</option>
+                    <option value="enterprise">Enterprise / SaaS</option>
+                    <option value="library">NPM / Library</option>
+                  </select>
+                </label>
+                <label class="field"><span>Project Name</span><input id="rm-title" class="field-input" type="text" value="RepoPilot" /></label>
+                <label class="field"><span>Description</span><textarea id="rm-desc" class="field-input" rows="2">Full-Stack GitHub Ecosystem & Productivity Platform</textarea></label>
+                <label class="field"><span>Repository Slug</span><input id="rm-slug" class="field-input" type="text" value="sakendarali/RepoPilot" /></label>
+                <label class="field"><span>Install Command</span><input id="rm-install" class="field-input" type="text" value="npm install" /></label>
+                <label class="field"><span>License</span><input id="rm-license" class="field-input" type="text" value="MIT" /></label>
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="section-row">
+                <h2>Generated README.md</h2>
+                <div class="btn-group">
+                  <button id="copy-readme-btn" class="btn btn-outline btn-sm" type="button">Copy</button>
+                  <button id="download-readme-btn" class="btn btn-primary btn-sm" type="button">Download</button>
+                </div>
+              </div>
+              <pre id="readme-output" class="code-output"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ISSUE TEMPLATES -->
+        <section id="panel-issues" class="app-panel">
+          <div class="split-grid">
+            <div class="panel-card">
+              <h2>Issue Template Studio</h2>
+              <div class="form-stack" style="margin-top:14px;">
+                <label class="field"><span>Template Type</span>
+                  <select id="it-type" class="field-input">
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="docs">Documentation Update</option>
+                    <option value="security">Security Vulnerability</option>
+                  </select>
+                </label>
+                <label class="field"><span>Format</span>
+                  <select id="it-format" class="field-input">
+                    <option value="yaml">GitHub Issue Form (.yml)</option>
+                    <option value="md">Standard Markdown (.md)</option>
+                  </select>
+                </label>
+                <label class="field"><span>Labels</span><input id="it-labels" class="field-input" type="text" value="bug, triage" /></label>
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="section-row">
+                <h2 id="it-filename">bug_report.yml</h2>
+                <div class="btn-group">
+                  <button id="copy-issue-btn" class="btn btn-outline btn-sm" type="button">Copy</button>
+                  <button id="download-issue-btn" class="btn btn-primary btn-sm" type="button">Download</button>
+                </div>
+              </div>
+              <pre id="issue-output" class="code-output"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTRIBUTORS -->
+        <section id="panel-contributors" class="app-panel">
+          <div class="panel-card">
+            <div class="section-row">
+              <div><h2>Contributor Intelligence</h2><p class="muted-text">Top committers and bus-factor risk.</p></div>
+              <span id="bus-factor-badge" class="badge-pill">Bus Factor: --</span>
+            </div>
+            <div id="contributors-list" class="contributors-list"></div>
+          </div>
+        </section>
+
+        <!-- HEALTH -->
+        <section id="panel-health" class="app-panel">
+          <div class="panel-card">
+            <div class="section-row">
+              <div><h2>8-Factor Repository Health</h2><p class="muted-text">100-point repository maintenance &amp; readiness score.</p></div>
+              <span id="health-grade-badge" class="health-badge">Score: --/100</span>
+            </div>
+            <div id="health-factors" class="health-grid"></div>
+          </div>
+        </section>
+
+        <!-- EXPORT -->
+        <section id="panel-export" class="app-panel">
+          <div class="panel-card">
+            <h2>Export Reports</h2>
+            <p class="muted-text" style="margin:8px 0 16px;">Export live CSV telemetry or open the full-stack Vercel app for PDF executive audits.</p>
+            <div class="btn-group" style="flex-wrap:wrap;">
+              <button id="export-csv-btn" class="btn btn-primary" type="button">Download CSV Telemetry</button>
+              <a class="btn btn-outline" href="https://repopilotplatform.vercel.app/export" target="_blank" rel="noopener noreferrer">Open Vercel PDF Export ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="panel-settings" class="app-panel">
+          <div class="panel-card">
+            <h2>Settings &amp; GitHub Token</h2>
+            <p class="muted-text" style="margin:8px 0 14px;">
+              Unauthenticated GitHub requests are limited to 60/hr. RepoPilot automatically falls back to <code>ungh.cc</code> on <code>403</code>, or you can save a read-only PAT in browser <code>localStorage</code>.
+            </p>
+            <div class="form-stack" style="max-width:460px;">
+              <label class="field"><span>GitHub Personal Access Token</span><input id="gh-token-input" class="field-input" type="password" placeholder="ghp_..." /></label>
+              <div class="btn-group">
+                <button id="save-token-btn" class="btn btn-primary btn-sm" type="button">Save Token</button>
+                <button id="clear-token-btn" class="btn btn-outline btn-sm" type="button">Clear Token</button>
+              </div>
+              <div id="token-status" class="muted-text"></div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
+  </div>
 
-    <!-- TAB 1: ANALYTICS -->
-    <section id="tab-analytics" class="tab-panel active">
-      <div class="panel-card">
-        <div class="repo-header">
-          <div>
-            <a id="res-link" href="https://github.com/sakendarali/RepoPilot" target="_blank" rel="noopener noreferrer" class="repo-title">
-              <span id="res-name">sakendarali/RepoPilot</span> ↗
-            </a>
-            <p id="res-desc" class="repo-desc">Run an analysis above to inspect live telemetry.</p>
-          </div>
-          <div class="header-badges">
-            <span id="res-branch" class="badge-pill">branch: main</span>
-            <span id="res-health" class="health-badge">Health: --/100</span>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Stars</div>
-            <div id="res-stars" class="stat-value">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Forks</div>
-            <div id="res-forks" class="stat-value">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Open Issues</div>
-            <div id="res-issues" class="stat-value">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">License</div>
-            <div id="res-license" class="stat-value">None</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Last Push</div>
-            <div id="res-pushed" class="stat-value">--</div>
-          </div>
-        </div>
-
-        <h3 class="sub-heading">Language Composition</h3>
-        <div id="res-lang-bar" class="lang-bar"></div>
-        <div id="res-lang-legend" class="lang-legend"></div>
-      </div>
-
-      <div class="panel-card">
-        <div class="section-row">
-          <div>
-            <h3>Recently Inspected Repositories</h3>
-            <p class="muted-text">Saved locally in your browser for quick switching.</p>
-          </div>
-          <button id="clear-history-btn" class="btn btn-outline btn-sm" type="button">Clear History</button>
-        </div>
-        <div id="history-list" class="history-grid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: HEALTH CHECKER -->
-    <section id="tab-health" class="tab-panel">
-      <div class="panel-card">
-        <div class="section-row">
-          <div>
-            <h2>8-Factor Repository Health Audit</h2>
-            <p class="muted-text">Automated 100-point evaluation based on documentation, maintenance, and community readiness.</p>
-          </div>
-          <div id="health-grade-badge" class="health-badge">Score: --/100</div>
-        </div>
-        <div id="health-factors" class="health-grid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CONTRIBUTORS -->
-    <section id="tab-contributors" class="tab-panel">
-      <div class="panel-card">
-        <div class="section-row">
-          <div>
-            <h2>Contributor Intelligence &amp; Bus Factor</h2>
-            <p class="muted-text">Top contributors ranked by commit volume and workload share.</p>
-          </div>
-          <span id="bus-factor-badge" class="badge-pill">Bus Factor: --</span>
-        </div>
-        <div id="contributors-list" class="contributors-list"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: README GENERATOR -->
-    <section id="tab-readme" class="tab-panel">
-      <div class="split-grid">
-        <div class="panel-card">
-          <div class="section-row">
-            <h2>README Configuration</h2>
-            <button id="autofill-readme-btn" class="btn btn-outline btn-sm" type="button">Auto-Fill from Repo</button>
-          </div>
-
-          <div class="form-stack">
-            <label class="field">
-              <span>Template Style</span>
-              <select id="rm-template" class="field-input">
-                <option value="modern">Modern Developer</option>
-                <option value="minimal">Minimalist</option>
-                <option value="enterprise">Enterprise / SaaS</option>
-                <option value="library">NPM / Library</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Project Name</span>
-              <input id="rm-title" class="field-input" type="text" value="RepoPilot" />
-            </label>
-            <label class="field">
-              <span>Tagline / Description</span>
-              <textarea id="rm-desc" class="field-input" rows="2">Full-Stack GitHub Ecosystem &amp; Productivity Platform</textarea>
-            </label>
-            <label class="field">
-              <span>Repository Slug (owner/repo)</span>
-              <input id="rm-slug" class="field-input" type="text" value="sakendarali/RepoPilot" />
-            </label>
-            <label class="field">
-              <span>Install Command</span>
-              <input id="rm-install" class="field-input" type="text" value="npm install" />
-            </label>
-            <label class="field">
-              <span>License</span>
-              <input id="rm-license" class="field-input" type="text" value="MIT" />
-            </label>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <div class="section-row">
-            <h2>Generated README.md</h2>
-            <div class="btn-group">
-              <button id="copy-readme-btn" class="btn btn-outline btn-sm" type="button">Copy</button>
-              <button id="download-readme-btn" class="btn btn-primary btn-sm" type="button">Download README.md</button>
-            </div>
-          </div>
-          <pre id="readme-output" class="code-output"></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: ISSUE TEMPLATES -->
-    <section id="tab-issues" class="tab-panel">
-      <div class="split-grid">
-        <div class="panel-card">
-          <h2>Issue Template Studio</h2>
-          <p class="muted-text" style="margin-bottom: 16px;">Generate `.github/ISSUE_TEMPLATE/` files in GitHub YAML Form or Markdown format.</p>
-          <div class="form-stack">
-            <label class="field">
-              <span>Template Type</span>
-              <select id="it-type" class="field-input">
-                <option value="bug">Bug Report</option>
-                <option value="feature">Feature Request</option>
-                <option value="docs">Documentation Update</option>
-                <option value="security">Security Vulnerability</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Output Format</span>
-              <select id="it-format" class="field-input">
-                <option value="yaml">GitHub Issue Form (.yml)</option>
-                <option value="md">Standard Markdown (.md)</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Default Labels (comma-separated)</span>
-              <input id="it-labels" class="field-input" type="text" value="bug, triage" />
-            </label>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <div class="section-row">
-            <h2 id="it-filename">bug_report.yml</h2>
-            <div class="btn-group">
-              <button id="copy-issue-btn" class="btn btn-outline btn-sm" type="button">Copy</button>
-              <button id="download-issue-btn" class="btn btn-primary btn-sm" type="button">Download</button>
-            </div>
-          </div>
-          <pre id="issue-output" class="code-output"></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: TOKEN & EXPORT -->
-    <section id="tab-settings" class="tab-panel">
-      <div class="split-grid">
-        <div class="panel-card">
-          <h2>GitHub API Token (Optional)</h2>
-          <p class="muted-text" style="margin-bottom: 14px;">
-            Unauthenticated GitHub REST requests are limited to 60/hour (returning <code>403</code> once exceeded). RepoPilot automatically falls back to <code>ungh.cc</code>, or you can add a read-only PAT stored strictly in your browser's <code>localStorage</code> for 5,000 requests/hour.
-          </p>
-          <div class="form-stack">
-            <label class="field">
-              <span>Personal Access Token</span>
-              <input id="gh-token-input" class="field-input" type="password" placeholder="ghp_... (optional)" />
-            </label>
-            <div class="btn-group">
-              <button id="save-token-btn" class="btn btn-primary btn-sm" type="button">Save Token Locally</button>
-              <button id="clear-token-btn" class="btn btn-outline btn-sm" type="button">Clear Token</button>
-            </div>
-            <div id="token-status" class="muted-text"></div>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <h2>Export &amp; Full-Stack Platform</h2>
-          <p class="muted-text" style="margin-bottom: 14px;">
-            Download a JSON/CSV telemetry snapshot of the currently analyzed repository, or launch the full-stack Next.js + Prisma + OAuth platform on Vercel.
-          </p>
-          <div class="btn-group" style="flex-wrap: wrap;">
-            <button id="export-csv-btn" class="btn btn-outline" type="button">Download CSV Report</button>
-            <a class="btn btn-primary" href="https://repopilotplatform.vercel.app/" target="_blank" rel="noopener noreferrer">
-              Open Vercel Full-Stack App ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>🧭 <strong>RepoPilot</strong> — MIT Licensed Open Source</span>
-      <span>GitHub Pages Client Suite · <a href="https://repopilotplatform.vercel.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Full-Stack Vercel App</a></span>
-    </div>
-  </footer>
-
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
