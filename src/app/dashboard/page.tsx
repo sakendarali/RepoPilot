@@ -15,7 +15,6 @@ import {
   Search,
   Plus,
   ArrowUpRight,
-  Sparkles,
   BarChart2,
   RefreshCw,
 } from "lucide-react";
@@ -150,19 +149,6 @@ export default function DashboardPage() {
               <Button type="submit" size="sm" className="w-full sm:w-auto text-xs h-9">
                 Inspect Repository
               </Button>
-              {repositories.length === 0 && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handlePreloadDefaults}
-                  disabled={refreshing}
-                  className="w-full sm:w-auto text-xs h-9 border-primary/30 text-primary"
-                >
-                  <Sparkles className="h-3 w-3 mr-1" />
-                  Load Demo Data
-                </Button>
-              )}
             </div>
           </form>
         </CardContent>

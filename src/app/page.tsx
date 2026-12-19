@@ -7,7 +7,6 @@ import {
   Compass,
   Search,
   Github,
-  Sparkles,
   BarChart3,
   FileCode2,
   CheckSquare,
@@ -40,7 +39,33 @@ const POPULAR_REPOS = [
 export default function LandingPage() {
   const router = useRouter();
   const [searchInput, setSearchInput] = React.useState("");
-  const [isDemoLoading, setIsDemoLoading] = React.useState(false);
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const authError = params.get("auth_error");
+    if (!authError) return;
+
+    const messages: Record<string, string> = {
+      missing_github_credentials:
+        "GitHub OAuth is not configured. Add GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET to .env and restart the server.",
+      csrf_validation_failed:
+        "GitHub sign-in failed security validation. Please try again.",
+      no_code_provided:
+        "GitHub did not return an authorization code. Please try again.",
+      authentication_failed:
+        "GitHub authentication failed. Please check your OAuth credentials and try again.",
+    };
+
+    toast.error(messages[authError] || `GitHub sign-in error: ${authError}`, {
+      duration: 8000,
+    });
+
+    params.delete("auth_error");
+    const newUrl = params.toString()
+      ? `${window.location.pathname}?${params.toString()}`
+      : window.location.pathname;
+    window.history.replaceState({}, "", newUrl);
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,23 +74,6 @@ export default function LandingPage() {
       return;
     }
     router.push(`/analytics?repo=${encodeURIComponent(searchInput.trim())}`);
-  };
-
-  const handleDemoLogin = async () => {
-    setIsDemoLoading(true);
-    try {
-      const res = await fetch("/api/auth/demo", { method: "POST" });
-      if (res.ok) {
-        toast.success("Welcome to Demo Mode! Exploring RepoPilot...");
-        router.push("/dashboard");
-      } else {
-        toast.error("Could not initialize demo session");
-      }
-    } catch {
-      toast.error("Network error");
-    } finally {
-      setIsDemoLoading(false);
-    }
   };
 
   return (
@@ -93,16 +101,6 @@ export default function LandingPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleDemoLogin}
-              disabled={isDemoLoading}
-              className="text-xs h-9 border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10"
-            >
-              <Sparkles className="h-3.5 w-3.5 mr-1.5" />
-              {isDemoLoading ? "Loading..." : "Instant Demo"}
-            </Button>
             <a href="/api/auth/login">
               <Button variant="github" size="sm" className="text-xs h-9 gap-1.5 shadow-sm">
                 <Github className="h-4 w-4" />
@@ -179,15 +177,6 @@ export default function LandingPage() {
                 Launch Dashboard
               </Button>
             </Link>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={handleDemoLogin}
-              className="gap-2"
-            >
-              <Sparkles className="h-4 w-4 text-indigo-400" />
-              Explore Demo Mode
-            </Button>
           </div>
         </div>
       </section>

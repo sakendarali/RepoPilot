@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Search, Activity, Github, ShieldAlert, Sparkles, ExternalLink } from "lucide-react";
+import { Search, Activity, Github, ShieldAlert, ExternalLink } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -74,21 +74,9 @@ export function Header({ user }: HeaderProps) {
           </div>
         )}
 
-        {/* Demo Login or Auth Buttons */}
+        {/* Auth Buttons */}
         {!user && (
           <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={async () => {
-                const res = await fetch("/api/auth/demo", { method: "POST" });
-                if (res.ok) window.location.href = "/dashboard";
-              }}
-              className="text-xs h-8 border-indigo-500/30 text-indigo-500 hover:bg-indigo-500/10"
-            >
-              <Sparkles className="h-3 w-3 mr-1" />
-              Demo Mode
-            </Button>
             <a href="/api/auth/login">
               <Button variant="github" size="sm" className="text-xs h-8 gap-1.5">
                 <Github className="h-3.5 w-3.5" />

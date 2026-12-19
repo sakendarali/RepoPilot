@@ -65,7 +65,7 @@ RepoPilot bridges the GitHub developer experience gap with deep analytics and st
 - Modern, developer-focused landing page with glowing gradient orbs.
 - Real-time GitHub search bar to analyze any repository directly from the hero section.
 - Quick preset buttons (`vercel/next.js`, `facebook/react`, `shadcn-ui/ui`, `torvalds/linux`).
-- Feature showcase, 3-step workflow, Freemium pricing comparison, and instant Demo Mode access.
+- Feature showcase, 3-step workflow, and Freemium pricing comparison.
 
 ### 2. Dashboard Overview (`/dashboard`)
 - Metric telemetry cards: Total Monitored Repositories, Total Stars, Total Forks, Open Issues, Contributors, and Average Health Score.
@@ -162,7 +162,7 @@ RepoPilot/
 │   │   ├── (auth)/...
 │   │   ├── analytics/page.tsx       # Repository Analytics view
 │   │   ├── api/
-│   │   │   ├── auth/                # OAuth login, callback, logout, me, demo
+│   │   │   ├── auth/                # OAuth login, callback, logout, me
 │   │   │   ├── dashboard/stats/     # Aggregated dashboard metrics
 │   │   │   ├── export/              # Export history and logging
 │   │   │   ├── github/              # REST API proxy: repo, search, rate-limit
@@ -260,7 +260,7 @@ To enable live **Sign in with GitHub**:
 6. Click **Generate a new client secret**, and copy the secret into your `.env` as `GITHUB_CLIENT_SECRET`.
 7. Restart your development server.
 
-> **💡 Note:** Even without OAuth credentials configured, RepoPilot allows you to immediately evaluate the platform via the **Instant Demo** button or by providing an optional classic Personal Access Token in Settings.
+> **💡 Note:** Even without OAuth credentials configured, RepoPilot allows you to explore public repositories directly or provide an optional classic Personal Access Token in Settings.
 
 ---
 
