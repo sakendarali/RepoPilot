@@ -252,7 +252,7 @@ export default function SettingsPage() {
                   disabled={plan === "PRO"}
                   className="w-full text-xs h-8"
                 >
-                  {plan === "PRO" ? "Current Plan" : "Upgrade to Pro (Simulation)"}
+                  {plan === "PRO" ? "Current Plan" : "Upgrade to Pro"}
                 </Button>
               </div>
             </CardContent>
