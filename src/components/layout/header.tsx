@@ -62,6 +62,19 @@ export function Header({ user }: HeaderProps) {
 
       {/* Right Controls */}
       <div className="flex items-center gap-3 ml-auto">
+        {/* Repository Link */}
+        <a
+          href="https://github.com/sakendarali/RepoPilot"
+          target="_blank"
+          rel="noreferrer"
+          className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-card/60 hover:bg-accent text-[11px] font-medium text-foreground transition-colors"
+          title="View RepoPilot on GitHub"
+        >
+          <Github className="h-3.5 w-3.5" />
+          <span>Repository</span>
+          <ExternalLink className="h-3 w-3 opacity-60" />
+        </a>
+
         {/* API Rate Limit Monitor Pill */}
         {rateLimit && (
           <div

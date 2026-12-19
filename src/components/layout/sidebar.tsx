@@ -202,6 +202,15 @@ export function Sidebar({ user }: SidebarProps) {
                   Sign In with GitHub
                 </Button>
               </Link>
+              <a
+                href="https://github.com/sakendarali/RepoPilot"
+                target="_blank"
+                rel="noreferrer"
+                className="flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-background/60 px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+              >
+                <FolderGit2 className="h-3.5 w-3.5" />
+                <span>Repository: sakendarali/RepoPilot</span>
+              </a>
             </div>
           )}
         </div>
