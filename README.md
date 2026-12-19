@@ -3,6 +3,7 @@
 # 🧭 RepoPilot
 ### The Full-Stack GitHub Ecosystem & Productivity Platform
 
+[![CI](https://github.com/sakendarali/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/sakendarali/RepoPilot/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com)
@@ -41,11 +42,7 @@ npm run dev
 3. [Technology Stack](#-technology-stack)
 4. [Project Directory Structure](#-project-directory-structure)
 5. [Database Architecture & Prisma Schema](#-database-architecture--prisma-schema)
-6. [Environment Configuration](#-environment-configuration)
-7. [GitHub OAuth Application Setup Guide](#-github-oauth-application-setup-guide)
-8. [Local Installation & Development](#-local-installation--development)
-9. [Testing & Verification Guide](#-testing--verification-guide)
-10. [Production Vercel & PostgreSQL Deployment Guide](#-production-vercel--postgresql-deployment-guide)
+6. [License](#-license)
 
 ---
 
@@ -127,7 +124,7 @@ RepoPilot bridges the GitHub developer experience gap with deep analytics and st
 ### 9. Platform Settings (`/settings`)
 - Dark, Light, and System theme controls.
 - Personal Access Token (PAT) input for 5,000 requests/hour limit without OAuth restrictions.
-- Configurable Freemium tier toggle (Free vs Pro simulation) for testing monetization gates.
+- Configurable Freemium tier toggle (Free vs Pro).
 
 ---
 
@@ -152,11 +149,16 @@ RepoPilot bridges the GitHub developer experience gap with deep analytics and st
 
 ```
 RepoPilot/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                   # GitHub Actions CI (typecheck & Next.js build)
 ├── prisma/
 │   ├── dev.db                       # Local zero-config SQLite database
-│   ├── schema.prisma                # Active Prisma schema (SQLite dev / interchangeable)
-│   ├── schema.postgresql.prisma     # Production PostgreSQL schema (Supabase / Neon / RDS)
+│   ├── schema.prisma                # Production PostgreSQL Prisma schema
+│   ├── schema.postgresql.prisma     # PostgreSQL schema reference
 │   └── seed.ts                      # Telemetry seed script (vercel/next.js, facebook/react, etc.)
+├── public/
+│   └── logo.png                     # RepoPilot application logo (512×512 PNG)
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/...
@@ -169,14 +171,16 @@ RepoPilot/
 │   │   │   ├── readme/              # Readme CRUD
 │   │   │   ├── settings/            # Settings and plan updates
 │   │   │   └── templates/           # Issue templates CRUD
+│   │   ├── apple-icon.png           # Apple touch icon
 │   │   ├── contributors/page.tsx    # Contributor Intelligence dashboard
 │   │   ├── dashboard/page.tsx       # Main dashboard overview
 │   │   ├── export/page.tsx          # Export Center (PDF, CSV, bundles)
 │   │   ├── health/page.tsx          # Repository Health Checker
+│   │   ├── icon.png                 # Browser tab favicon
 │   │   ├── issue-templates/page.tsx # Issue Template Generator
 │   │   ├── readme-generator/page.tsx# Interactive README Generator
 │   │   ├── repositories/page.tsx    # Monitored repositories list
-│   │   ├── settings/page.tsx        # Settings & Pro simulation
+│   │   ├── settings/page.tsx        # Settings & plan management
 │   │   ├── globals.css              # Custom developer tokens and scrollbars
 │   │   ├── layout.tsx               # Root layout with ThemeProvider & Toaster
 │   │   └── page.tsx                 # Landing Page
