@@ -105,6 +105,29 @@ export default function DashboardPage() {
           <p className="text-sm text-muted-foreground">
             Holistic telemetry across your monitored GitHub codebases and health metrics.
           </p>
+          <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-muted-foreground">
+            <a
+              href="https://github.com/sakendarali/RepoPilot"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+            >
+              <FolderGit2 className="h-3.5 w-3.5" />
+              <span>sakendarali/RepoPilot</span>
+              <ExternalLink className="h-3 w-3 opacity-60" />
+            </a>
+            <span className="opacity-40">•</span>
+            <a
+              href="https://repopilotplatform.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+            >
+              <Compass className="h-3.5 w-3.5" />
+              <span>repopilotplatform.vercel.app</span>
+              <ExternalLink className="h-3 w-3 opacity-60" />
+            </a>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
