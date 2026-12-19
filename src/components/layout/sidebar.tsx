@@ -88,9 +88,11 @@ export function Sidebar({ user }: SidebarProps) {
             href="/dashboard"
             className="flex items-center gap-2.5 font-bold tracking-tight text-lg"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 text-white shadow-md shadow-indigo-500/20">
-              <Compass className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="RepoPilot logo"
+              className="h-9 w-9 rounded-xl shadow-md shadow-indigo-500/20 object-cover"
+            />
             <div className="flex flex-col">
               <span className="bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent font-extrabold text-base">
                 RepoPilot

@@ -82,9 +82,11 @@ export default function LandingPage() {
       <nav className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-8">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 text-white shadow-md shadow-indigo-500/25">
-              <Compass className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="RepoPilot logo"
+              className="h-9 w-9 rounded-xl shadow-md shadow-indigo-500/25 object-cover"
+            />
             <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent">
               RepoPilot
             </span>
@@ -444,9 +446,11 @@ export default function LandingPage() {
       <footer className="border-t border-border py-12 px-4 sm:px-8 bg-card/60">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Compass className="h-4 w-4" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="RepoPilot logo"
+              className="h-8 w-8 rounded-lg object-cover"
+            />
             <span className="font-bold text-sm">RepoPilot Platform</span>
           </div>
 
