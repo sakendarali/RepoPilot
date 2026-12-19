@@ -85,7 +85,7 @@ export function Sidebar({ user }: SidebarProps) {
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between px-6 border-b border-border">
           <Link
-            href="/dashboard"
+            href="/"
             className="flex items-center gap-2.5 font-bold tracking-tight text-lg"
           >
             <img
